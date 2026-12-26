@@ -989,7 +989,10 @@ def main() -> None:
     html = HTML_TEMPLATE.replace("__PAYLOAD_JSON__", payload_json)
     out_file = DOCS / "index.html"
     out_file.write_text(html, encoding="utf-8")
-    print(f"Built {out_file} ({out_file.stat().st_size / 1024:.1f} KB)")
+    # Also write root index.html + .nojekyll so GitHub Pages works whether set to /(root) OR /docs
+    (ROOT / "index.html").write_text(html, encoding="utf-8")
+    (ROOT / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"Built {out_file} and {ROOT / 'index.html'} ({out_file.stat().st_size / 1024:.1f} KB)")
     print(f"Copied PDFs to {DOCS / 'reports'}")
 
 

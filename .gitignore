@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.streamlit/secrets.toml
+*.log
+.DS_Store
+Thumbs.db
+data/zippto_night_owl_v1.1.zip
+data/processed/zippto.db
+data/processed/*.db-wal
+data/processed/*.db-shm
+data/processed/*.duckdb*
+data/processed/.mplconfig/
+data/processed/.ipython/
+data/processed/.jupyter/

@@ -1,0 +1,6 @@
+hour_band,day_night,orders,aov,avg_discount,avg_goods_gm,avg_delivery_fee,avg_net_revenue,avg_rider_cost,avg_packaging_cost,avg_night_store_cost,avg_variable_cm,avg_contribution_margin,total_cm,on_time_pct,refund_rate_pct
+00:00-03:59 (Night),Night,29343,475.08,10.84,102.13,11.58,113.71,58.0,7.0,70.23,48.71,-21.52,-631513.43,80.31,2.72
+06:00-11:59 (Morning),Day,30545,573.51,11.63,123.61,15.0,138.61,34.0,7.0,0.0,97.61,97.61,2981613.32,66.46,1.88
+12:00-17:59 (Afternoon),Day,49634,577.25,11.72,124.42,15.0,139.42,34.0,7.0,0.0,98.42,98.42,4884796.4,66.91,1.79
+18:00-21:59 (Evening Peak),Day,49548,574.4,11.78,123.77,15.0,138.77,34.0,7.0,0.0,97.77,97.77,4844531.53,66.11,1.78
+22:00-23:59 (Late Evening),Day,14656,575.48,11.74,124.02,15.0,139.02,42.0,7.0,0.0,90.02,90.02,1319372.51,67.34,1.85

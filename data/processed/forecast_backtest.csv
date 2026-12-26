@@ -1,0 +1,4 @@
+model,mae,rmse,mape_pct,total_bias_pct
+Holt-Winters (Add Trend + Weekly),14.15,20.15,2.85,0.25
+Linear Trend + Day-of-Week OLS,23.6,26.7,4.61,-3.58
+Seasonal Naive (lag-7),19.36,27.33,3.91,2.38

@@ -557,7 +557,141 @@ def build_full_report(results: dict) -> None:
     story.append(Spacer(1, 2.2 * cm))
     story.append(Paragraph("<b>Contents:</b> &nbsp; M1 Data Quality · M2 Unit Economics · M3 12 Questions & SQL · M4 Experiment Readout & Novelty · M5 Dashboard · M6 CFO Memo · M7 AI Judgment · Bonus (Halo, 4-Week Forecast, Chat) · Walkthrough Prep", ParagraphStyle("toc", fontName="DV", fontSize=8.5, textColor=SLATE, alignment=TA_CENTER, leading=13)))
     story.append(Spacer(1, 1.0 * cm))
-    story.append(Paragraph("Analysis strictly uses only the 9 original files inside <i>zippto_night_owl_v1.1.zip</i>.<br/>Date: 26 November 2026 &nbsp;|&nbsp; Reproducible SQLite + Python + pytest + Streamlit", ParagraphStyle("toc2", fontName="DVI", fontSize=8, textColor=SLATE, alignment=TA_CENTER)))
+    story.append(Paragraph("Analysis strictly uses only the 9 original files inside <i>zippto_night_owl_v1.1.zip</i>.<br/>Date: 26 November 2026 &nbsp;|&nbsp; Reproducible SQLite + Python + pytest + Streamlit + GitHub Pages", ParagraphStyle("toc2", fontName="DVI", fontSize=8, textColor=SLATE, alignment=TA_CENTER)))
+    story.append(PageBreak())
+
+    # Dedicated M6 — Complete 1-Page CFO Decision Memorandum (so a single Report PDF link includes it!)
+    story.append(Paragraph("M6 — 1-Page CFO Decision Memorandum", s_h1))
+    story.append(HRFlowable(width="100%", thickness=1, color=INDIGO, spaceAfter=4))
+    memo_verdict = Table(
+        [[Paragraph(
+            "<b>DECISION:</b> Keep Night Owl live in <b>Bengaluru & Mumbai</b> (4 stores each), <b>END free night delivery immediately</b> "
+            "(restore ₹25 across all users), and <b>consolidate Gurugram & Hyderabad (4 → 2 night stores each)</b>. "
+            "Conservative control-baseline turnaround (zero subsidy lift, 20% consolidation attrition): "
+            "<b>−₹6,31,513 → +₹27,209 / 8 weeks (+₹6.59L swing, ~+₹42.8L/yr)</b>.",
+            ParagraphStyle("mv2", fontName="DV", fontSize=8.0, textColor=NAVY, leading=10.6),
+        )]],
+        colWidths=[W],
+    )
+    memo_verdict.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), SOFT_GREEN),
+        ("BOX", (0, 0), (-1, -1), 0.9, TEAL),
+        ("LINEBEFORE", (0, 0), (0, -1), 3.5, TEAL),
+        ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 8),
+        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+    ]))
+    story.append(memo_verdict)
+    story.append(Spacer(1, 4))
+
+    mk_val = ParagraphStyle("mkv", fontName="DVB", fontSize=10.2, textColor=NAVY, alignment=TA_CENTER, leading=12)
+    mk_lbl = ParagraphStyle("mkl", fontName="DV", fontSize=6.2, textColor=SLATE, alignment=TA_CENTER, leading=7.5)
+    mkpis = [
+        ("−₹21.52", "Night CM / Order\n(vs. +₹97.17 Day)"),
+        ("−₹6.32L", "8-Week Night Loss\n(29,343 Orders)"),
+        ("−0.03%", "W16 Free-Deliv Lift\n(p = 0.994 · Decayed)"),
+        ("37.1 ord", "Break-Even / Store-Night\n(@ ₹25 Fee, ₹62 VCM)"),
+        ("+₹42.8L/yr", "Est. Turnaround Swing\n(Conservative Scenario)"),
+    ]
+    mk_tbl = Table(
+        [[Paragraph(v, mk_val) for v, _ in mkpis], [Paragraph(l.replace("\n", "<br/>"), mk_lbl) for _, l in mkpis]],
+        colWidths=[W / 5.0] * 5,
+    )
+    mk_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), LIGHT_BG),
+        ("GRID", (0, 0), (-1, -1), 0.5, BORDER),
+        ("TOPPADDING", (0, 0), (-1, 0), 4.5),
+        ("BOTTOMPADDING", (0, 0), (-1, 0), 1),
+        ("TOPPADDING", (0, 1), (-1, 1), 1),
+        ("BOTTOMPADDING", (0, 1), (-1, 1), 4),
+    ]))
+    story.append(mk_tbl)
+    story.append(Spacer(1, 5))
+
+    story.append(Paragraph("Three Pieces of Evidence", s_h2))
+    story.append(Paragraph(
+        "<b>1. Free night delivery is subsidy burn — its lift collapsed completely by Week 16.</b> "
+        "Pooled 8-week A/B lift (n = 42,000; SRM p = 0.34) looks strong at <b>+14.86%</b> (0.7467 vs. 0.6501, p = 1.66e−10), "
+        "but weekly tracking exposes <b>severe novelty decay (−4.26 pp/wk, p = 0.0022)</b>: +36.6% (W9) → +7.5% (W15, p = 0.062) → <b>−0.03% (W16, p = 0.994)</b>. "
+        "Waiving ₹25 forfeited <b>₹3,93,850</b> (62% of losses), burning <b>−₹2,63,248</b> in incremental night variable CM (<b>−₹129.20/incremental order</b>) "
+        "and lowering <b>total Day + Night variable CM by −₹7.47/user (95% CI [−₹13.77, −₹1.16], p = 0.020)</b>.", s_b, bulletText="•"
+    ))
+    story.append(Paragraph(
+        "<b>2. Losses concentrate in low-density Hyderabad & Gurugram stores — not the entire channel.</b> "
+        "Fixed night store cost (₹2,300 × 896 store-nights = <b>₹20.61L</b>) + ₹58 rider + ₹7 packaging sets break-even at <b>37.1 orders/store-night</b> at the ₹25 control fee (variable CM = +₹61.99/order). "
+        "<b>Hyderabad (−₹52.14/ord, −₹2.64L)</b> and <b>Gurugram (−₹50.65/ord, −₹2.65L)</b> drive <b>83.8%</b> of total losses at 22.6–23.4 ord/store-night. "
+        "At zero subsidy lift (control baseline), <b>Bengaluru (4 stores) is already +₹72,585 profitable</b>, and pausing 2 stores each in GGN/HYD slashes their loss by 92% (−₹4.32L → −₹0.36L).", s_b, bulletText="•"
+    ))
+    story.append(Paragraph(
+        "<b>3. Sticky night cohort — zero daytime habit/halo effect.</b> "
+        "<b>85.7%</b> of 8,968 night buyers repeated (<b>83.3%</b> even paying ₹25), with flat <b>31–34% weekly retention</b> W+1 to W+7. "
+        "However, Growth's daytime halo thesis fails every test: naive diff = +0.002 ord (p = 0.96), DiD = <b>−0.053 (p = 0.089)</b>, ANCOVA = <b>−0.033 (p = 0.239)</b>, "
+        "and causal ITT on Δ day orders = <b>+0.039 (p = 0.125)</b>. Night Owl must stand on its own P&amp;L.", s_b, bulletText="•"
+    ))
+    story.append(Spacer(1, 5))
+
+    story.append(Paragraph("Conservative 8-Week City Turnaround Bridge (Control Baseline = Zero Free-Delivery Lift)", s_h2))
+    mt_data = [
+        [Paragraph(h, s_th) for h in ["City", "Orders", "Ord/SN", "Ctrl VCM", "Actual CM", "End Free (4s)", "Recommended Action", "Rec. CM (8w)"]],
+        [Paragraph(x, s_td) for x in ["Bengaluru", "10,070", "45.0", "₹61.83", "−₹17,816", "+₹72,585", "Keep 4 stores @ ₹25", "+₹72,585"]],
+        [Paragraph(x, s_td) for x in ["Mumbai", "8,973", "40.1", "₹61.93", "−₹84,422", "−₹9,080*", "Keep 4 stores @ ₹25", "−₹9,080*"]],
+        [Paragraph(x, s_td) for x in ["Gurugram", "5,239", "23.4", "₹61.08", "−₹2,65,380", "−₹2,22,490", "Pause 2 → 2 stores (−20%)", "−₹23,432"]],
+        [Paragraph(x, s_td) for x in ["Hyderabad", "5,061", "22.6", "₹63.28", "−₹2,63,896", "−₹2,09,280", "Pause 2 → 2 stores (−20%)", "−₹12,864"]],
+        [Paragraph(f"<b>{x}</b>", s_td) for x in ["TOTAL", "29,343", "32.8", "₹61.99", "−₹6,31,513", "−₹3,68,265", "12 stores @ ₹25 fee", "+₹27,209"]],
+    ]
+    mt_tbl = Table(mt_data, colWidths=[W * f for f in [0.115, 0.09, 0.08, 0.095, 0.125, 0.13, 0.235, 0.13]])
+    mt_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), NAVY),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -2), [colors.white, LIGHT_BG]),
+        ("BACKGROUND", (0, -1), (-1, -1), SOFT_BLUE),
+        ("GRID", (0, 0), (-1, -1), 0.35, BORDER),
+        ("ALIGN", (1, 1), (-1, -1), "RIGHT"),
+        ("ALIGN", (6, 1), (6, -1), "LEFT"),
+        ("TOPPADDING", (0, 0), (-1, -1), 3.4),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.4),
+    ]))
+    story.append(mt_tbl)
+    story.append(Paragraph("*At W16 steady-state velocity Mumbai earns +₹35,255/8 wks under 4 stores; testing a ₹30–₹35 fee or 3 stores turns it strongly positive.", ParagraphStyle("mfn", fontName="DVI", fontSize=6.7, textColor=SLATE, spaceBefore=2, spaceAfter=6)))
+
+    story.append(Paragraph("Key Risks, Mitigations & 30/60/90-Day Action Plan", s_h2))
+    mr_data = [
+        [Paragraph("Risk", s_th), Paragraph("Exposure / Evidence", s_th), Paragraph("Mitigation & Guardrail", s_th)],
+        [Paragraph("<b>SLA degradation</b>", s_td), Paragraph("Pausing 2 stores each in GGN/HYD widens radius (current SLA: 80.3% vs 15m).", s_td), Paragraph("Retain top-2 dense stores per city; widen night promise 15→18–20m only if SLA &lt;75%.", s_td)],
+        [Paragraph("<b>Consolidation churn</b>", s_td), Paragraph("If demand drops &gt;20%, remaining stores slip below 37.1 ord/store-night.", s_td), Paragraph("Monitor weekly vs 14,132-ord W17–W20 forecast (MAPE 2.85%); review if &lt;35 ord/SN.", s_td)],
+        [Paragraph("<b>Refund / COGS loss</b>", s_td), Paragraph("Night refund rate is 2.72% vs 1.81% day. Worst-case 100% loss = −₹34.44/ord.", s_td), Paragraph("Audit night spoilage & cap promo misuse; track category recovery before scaling.", s_td)],
+        [Paragraph("<b>Experiment caveat</b>", s_td), Paragraph("Benign −3.0d tenure imbalance (p=0.009); 8-week observation horizon.", s_td), Paragraph("Hold out 10% monitor cohort for 4 weeks post-sunset to confirm zero backlash churn.", s_td)],
+    ]
+    mr_tbl = Table(mr_data, colWidths=[W * 0.18, W * 0.39, W * 0.43])
+    mr_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), INDIGO),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, LIGHT_BG]),
+        ("GRID", (0, 0), (-1, -1), 0.35, BORDER),
+        ("TOPPADDING", (0, 0), (-1, -1), 3.2),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.2),
+    ]))
+    story.append(mr_tbl)
+    story.append(Spacer(1, 6))
+    mp_tbl = Table(
+        [[
+            Paragraph("<b>Week 17 (Immediate):</b> Sunset ₹0 waiver & restore ₹25 fee for all users (~₹49k/wk immediate savings).", s_td),
+            Paragraph("<b>Weeks 17–20 (Pilot):</b> Pause 2 stores each in GGN & HYD; track SLA & orders/SN vs 14,132 forecast.", s_td),
+            Paragraph("<b>Days 60–90 (Scale):</b> Test ₹30–₹35 fee or ₹350 min cart (night AOV ₹475 vs ₹575 day) before expanding.", s_td),
+        ]],
+        colWidths=[W / 3.0] * 3,
+    )
+    mp_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), SOFT_BLUE),
+        ("BOX", (0, 0), (-1, -1), 0.6, INDIGO),
+        ("INNERGRID", (0, 0), (-1, -1), 0.5, BORDER),
+        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+    ]))
+    story.append(mp_tbl)
+    story.append(Spacer(1, 8))
+    story.append(Paragraph("<i>Standalone 1-page copy also available as reports/CFO_Memo.pdf. Interactive dashboard: https://spandanagowda11.github.io/Zipto/</i>", ParagraphStyle("mfoot", fontName="DVI", fontSize=7.2, textColor=SLATE, alignment=TA_CENTER)))
     story.append(PageBreak())
 
     # M1 Data Quality

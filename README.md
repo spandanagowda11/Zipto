@@ -2,6 +2,9 @@
 
 > **Settling whether midnight-to-4 AM delivery (`00:00–04:00 IST`) burns cash or builds a habit — using strictly the 9 original files inside `zippto_night_owl_v1.1.zip`.**
 
+🚀 **Live Interactive Dashboard (GitHub Pages):** [https://spandanagowda11.github.io/Zipto/](https://spandanagowda11.github.io/Zipto/)  
+📄 **1-Page CFO Memo (PDF):** [reports/CFO_Memo.pdf](reports/CFO_Memo.pdf) · **Full Report (PDF):** [reports/Full_Analysis_Report.pdf](reports/Full_Analysis_Report.pdf)
+
 ![Margin Waterfall](reports/figures/02_margin_waterfall_night_vs_day.png)
 
 ## Headline Verdict
